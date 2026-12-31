@@ -1,0 +1,16 @@
+.gradle/
+build/
+local.properties
+*.keystore
+*.jks
+.idea/
+.DS_Store
+.kotlin/
+
+phone.log
+*.p12
+*.pem
+*.key
+*secret*
+.env*
+keystore.properties

@@ -1,0 +1,11 @@
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows|flagIncludeNotImportantViews"
+    android:canPerformGestures="true"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/hands_does"
+    android:notificationTimeout="100"
+    android:packageNames="com.anthropic.claude"
+    android:settingsActivity="com.zenfrogstudio.zswitch.ui.MainActivity"
+    android:summary="@string/hands_short" />

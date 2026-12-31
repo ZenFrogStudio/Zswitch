@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">ZSwitch</string>
+    <string name="hands_name">ZSwitch: start voice in Claude</string>
+    <string name="hands_short">Presses Claude\'s voice button for you</string>
+    <string name="hands_does">After you say a project, ZSwitch opens it in Claude and presses the voice button, so you don\'t have to touch the phone. It looks only at the Claude app, and only right after you ask. It has no internet access and stores nothing it sees except the button you teach it.</string>
+</resources>

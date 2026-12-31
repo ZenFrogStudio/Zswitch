@@ -1,0 +1,5 @@
+<!-- The projects and the taught button move to a new phone. The unpacked speech model doesn't have to. -->
+<data-extraction-rules>
+    <cloud-backup><exclude domain="sharedpref" path="." /><exclude domain="file" path="." /></cloud-backup>
+    <device-transfer><include domain="sharedpref" path="." /></device-transfer>
+</data-extraction-rules>
