@@ -1,0 +1,148 @@
+--------- beginning of system
+01-01 09:11:54.982   566  1942 W ActivityTaskManager: callingPackage for (uid=2000, pid=3710) has no WPC
+01-01 09:11:54.983   566  1942 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+--------- beginning of main
+01-01 09:11:54.983   566  1942 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10149, packageName = null, attributionTag = null, token = android.os.Binder@bfb079d, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+01-01 09:11:54.983   566  1942 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+01-01 09:11:54.983   566  1942 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+01-01 09:11:54.985   566  1942 I ActivityTaskManager: START u0 {act=android.intent.action.VOICE_COMMAND flg=0x10000000 cmp=com.zenfrogstudio.zswitch/.ListenActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 09:11:54.986  1372  1372 W SplitSelectStateCtor: Missing session instanceIds
+01-01 09:11:54.986  1372  1372 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+01-01 09:11:54.986   939   980 V WindowManagerShell: Transition requested (#45): android.os.BinderProxy@9cf1d2b TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=29 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VOICE_COMMAND flg=0x10800000 cmp=com.zenfrogstudio.zswitch/.ListenActivity } baseActivity=ComponentInfo{com.zenfrogstudio.zswitch/com.zenfrogstudio.zswitch.ListenActivity} topActivity=ComponentInfo{com.zenfrogstudio.zswitch/com.zenfrogstudio.zswitch.ListenActivity} origActivity=null realActivity=ComponentInfo{com.zenfrogstudio.zswitch/com.zenfrogstudio.zswitch.ListenActivity} numActivities=1 lastActiveTime=149879 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@254b588} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{c90eb21 com.zenfrogstudio.zswitch.ListenActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 45 }
+01-01 09:11:54.988  1372  1372 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=29, baseIntent=Intent { act=android.intent.action.VOICE_COMMAND flg=0x10800000 cmp=com.zenfrogstudio.zswitch/.ListenActivity }
+01-01 09:11:54.988   939   980 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=false, height=294
+01-01 09:11:54.989  2353  2353 I ZSwitch : Headset: Asked for a project (VOICE_COMMAND)
+01-01 09:11:54.990   566  1017 I MediaFocusControl: requestAudioFocus() from uid/pid 10149/2353 AA=USAGE_ASSISTANT/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@856952e callingPack=com.zenfrogstudio.zswitch req=4 flags=0x0 sdk=36
+01-01 09:11:54.990   566  1017 I AS.FadeOutManager: unfadeOutUid() uid:10149
+01-01 09:11:54.992  2353  2353 I VoskAPI : UpdateGrammarFst():recognizer.cc:330) ["caldera", "spo kreate", "cinestorm", "computer maintenance", "studio two thousand forty eight", "studio twenty forty eight", "game night", "kreate", "computer", "maintenance", "studio", "game", "night", "two thousand forty eight", "twenty forty eight", "open", "open up", "go to", "go back to", "back to", "switch to", "switch over to", "jump to", "take me to", "let's go to", "work on", "the", "my", "project", "please", "cancel", "never mind", "nevermind", "stop", "nothing", "claude", "new chat", "a new chat", "new claude chat", "[unk]"]
+01-01 09:11:54.992  2353  2353 W VoskAPI : UpdateGrammarFst():recognizer.cc:351) Ignoring word missing in vocabulary: 'kreate'
+01-01 09:11:54.992  2353  2353 W VoskAPI : UpdateGrammarFst():recognizer.cc:351) Ignoring word missing in vocabulary: 'cinestorm'
+01-01 09:11:54.992  2353  2353 W VoskAPI : UpdateGrammarFst():recognizer.cc:351) Ignoring word missing in vocabulary: 'kreate'
+01-01 09:11:54.992  2353  2353 I VoskAPI : Estimate():language_model.cc:140) Estimating language model with ngram-order=2, discount=0.5
+01-01 09:11:54.992  2353  2353 I VoskAPI : OutputToFst():language_model.cc:207) Created language model with 41 states and 105 arcs.
+01-01 09:11:54.992  2353  2353 I VoskAPI : OutputToFst():language_model.cc:209) Originally language model with 41 states and 105 arcs.
+01-01 09:11:54.998   440   440 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+01-01 09:11:55.010   367   419 I netd    : tetherGetStats() -> {[]} <0.35ms>
+01-01 09:11:55.045  1372  1550 D EGL_emulation: app_time_stats: avg=228.52ms min=56.03ms max=674.30ms count=5
+01-01 09:11:55.059   436   436 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
+01-01 09:11:55.059   436   436 D AudioFlinger: Client defaulted notificationFrames to 960 for frameCount 4360
+01-01 09:11:55.062   436   436 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+01-01 09:11:55.062   566  1899 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 26
+01-01 09:11:55.071  2353  2353 D AutofillManager: Fill dialog is enabled:false, hints=[]
+01-01 09:11:55.072  2353  3714 D AudioTrack: stop(26): called with 3840 frames delivered
+01-01 09:11:55.074   566  1899 D CoreBackPreview: Window{671208 u0 com.zenfrogstudio.zswitch/com.zenfrogstudio.zswitch.ListenActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f09c787, mPriority=0, mIsAnimationCallback=false}
+01-01 09:11:55.113   436   540 D AudioFlinger: mixer(0x70f4003ac8e0) throttle end: throttle time(58)
+01-01 09:11:55.147   939  1740 V WindowManagerShell: onTransitionReady(transaction=2430951490974)
+01-01 09:11:55.147   939   980 V WindowManagerShell: onTransitionReady (#45) android.os.BinderProxy@9cf1d2b: {id=45 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@543a234} m=OPEN f=TRANSLUCENT leash=Surface(name=Task=29)/@0xdde5b46 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}]}
+01-01 09:11:55.147   939   980 V WindowManagerShell: Playing animation for (#45) android.os.BinderProxy@9cf1d2b@0
+01-01 09:11:55.147   939   980 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@1040b70
+01-01 09:11:55.147   939   980 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@2d52ee9
+01-01 09:11:55.147   939   980 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@a46276e
+01-01 09:11:55.147   939   980 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@cf67e0f
+01-01 09:11:55.147   939   980 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@df66e9c
+01-01 09:11:55.147   939   980 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+01-01 09:11:55.147   939   980 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@48d0a5
+01-01 09:11:55.147   939   980 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@3314c7a
+01-01 09:11:55.147   939   980 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=45 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@543a234} m=OPEN f=TRANSLUCENT leash=Surface(name=Task=29)/@0xdde5b46 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}]}
+01-01 09:11:55.147   939   980 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher} launchCookie=null},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a732838, appThread = android.app.IApplicationThread$Stub$Proxy@c996011, debugName = QuickstepLaunchHome }}
+01-01 09:11:55.147   939   980 V WindowManagerShell:  Delegate animation for (#45) to null
+01-01 09:11:55.147   939   980 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@49ad221
+01-01 09:11:55.148   939   980 V WindowManagerShell: start default transition animation, info = {id=45 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@543a234} m=OPEN f=TRANSLUCENT leash=Surface(name=Task=29)/@0xdde5b46 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}]}
+01-01 09:11:55.148   939   980 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@914e5d2 animAttr=0x4 type=OPEN isEntrance=true
+01-01 09:11:55.149   939   980 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@49ad221
+01-01 09:11:55.151   566  1016 W UserManagerService: Requested status bar icon for non-badged user 0
+01-01 09:11:55.162   566   593 I ActivityTaskManager: Displayed com.zenfrogstudio.zswitch/.ListenActivity for user 0: +161ms
+01-01 09:11:55.163   566   593 V WindowManager: Sent Transition (#45) createdAt=01-01 09:11:54.983 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=29 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VOICE_COMMAND flg=0x10800000 cmp=com.zenfrogstudio.zswitch/.ListenActivity } baseActivity=ComponentInfo{com.zenfrogstudio.zswitch/com.zenfrogstudio.zswitch.ListenActivity} topActivity=ComponentInfo{com.zenfrogstudio.zswitch/com.zenfrogstudio.zswitch.ListenActivity} origActivity=null realActivity=ComponentInfo{com.zenfrogstudio.zswitch/com.zenfrogstudio.zswitch.ListenActivity} numActivities=1 lastActiveTime=149879 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1dd095 Task{8b5ba69 #29 type=standard I=com.zenfrogstudio.zswitch/.ListenActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{a7d65aa com.zenfrogstudio.zswitch.ListenActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 45 }
+01-01 09:11:55.163   566   593 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+01-01 09:11:55.163   566   593 V WindowManager:     info={id=45 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+01-01 09:11:55.163   566   593 V WindowManager:         {WCT{RemoteToken{1dd095 Task{8b5ba69 #29 type=standard I=com.zenfrogstudio.zswitch/.ListenActivity}}} m=OPEN f=TRANSLUCENT leash=Surface(name=Task=29)/@0x1820d9e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}
+01-01 09:11:55.163   566   593 V WindowManager:     ]}
+01-01 09:11:55.173   566   689 I ImeTracker: com.zenfrogstudio.zswitch:163c1523: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 09:11:55.174   939   980 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#45) android.os.BinderProxy@9cf1d2b@0
+01-01 09:11:55.175   566   689 I ImeTracker: com.zenfrogstudio.zswitch:163c1523: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 09:11:55.175   566   593 V WindowManager: Finish Transition (#45): created at 01-01 09:11:54.983 collect-started=0.032ms request-sent=2.02ms started=4.72ms ready=4.713ms sent=161.97ms finished=191.881ms
+01-01 09:11:55.176   939   980 V WindowManagerShell: Track 0 became idle
+01-01 09:11:55.176   939   980 V WindowManagerShell: All active transition animations finished
+01-01 09:11:55.184   939  1419 D KeyguardService: setOccluded(true)
+01-01 09:11:55.184   939  1419 D KeyguardViewMediator: setOccluded(true)
+01-01 09:11:55.190  1372  1550 D EGL_emulation: app_time_stats: avg=630.58ms min=48.56ms max=1212.61ms count=2
+01-01 09:11:55.223   436   540 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+01-01 09:11:55.305   939  1074 D EGL_emulation: app_time_stats: avg=1949.82ms min=3.75ms max=5839.98ms count=3
+01-01 09:11:55.319   939   939 D KeyguardViewMediator: handleSetOccluded(true)
+01-01 09:11:55.321   939   939 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+01-01 09:11:55.321   566  1017 W UserManagerService: Requested status bar icon for non-badged user 0
+01-01 09:11:55.321   566  1017 W UserManagerService: Requested status bar icon for non-badged user 0
+01-01 09:11:55.327   436   466 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+01-01 09:11:55.957  2353  2353 I ZSwitch : Heard: null
+01-01 09:11:55.959   436   436 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
+01-01 09:11:55.959   436   436 D AudioFlinger: Client defaulted notificationFrames to 960 for frameCount 4360
+01-01 09:11:55.960   436   436 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+01-01 09:11:55.960   566  1016 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 27
+01-01 09:11:56.083  2353  3718 D AudioTrack: stop(27): called with 9800 frames delivered
+01-01 09:11:56.221  2353  2353 I ZSwitch : Says: I didn't hear anything.
+01-01 09:11:56.221  2353  2353 W TextToSpeech: shutdown failed: not bound to TTS engine
+01-01 09:11:56.223   566  1016 I MediaFocusControl: abandonAudioFocus() from uid/pid 10149/2353 clientId=android.media.AudioManager@856952e
+01-01 09:11:56.224   939   980 V WindowManagerShell: Transition requested (#46): android.os.BinderProxy@80503cc TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=29 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.VOICE_COMMAND flg=0x10800000 cmp=com.zenfrogstudio.zswitch/.ListenActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.zenfrogstudio.zswitch/com.zenfrogstudio.zswitch.ListenActivity} numActivities=0 lastActiveTime=149880 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@d12f615} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 46 }
+01-01 09:11:56.227  1372  1372 D StatsLog: LAUNCHER_ONRESUME
+01-01 09:11:56.227   939   980 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=true, height=294
+01-01 09:11:56.228   939  1535 V WindowManagerShell: onTransitionReady(transaction=2430951490989)
+01-01 09:11:56.228   939   980 V WindowManagerShell: onTransitionReady (#46) android.os.BinderProxy@80503cc: {id=46 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@a6490b8} m=CLOSE f=TRANSLUCENT leash=Surface(name=Task=29)/@0x14b5d2a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}]}
+01-01 09:11:56.228   939   980 V WindowManagerShell: Playing animation for (#46) android.os.BinderProxy@80503cc@0
+01-01 09:11:56.228   939   980 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@1040b70
+01-01 09:11:56.228   939   980 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@2d52ee9
+01-01 09:11:56.228   939   980 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@a46276e
+01-01 09:11:56.228   939   980 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@cf67e0f
+01-01 09:11:56.228   939   980 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@df66e9c
+01-01 09:11:56.228   939   980 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+01-01 09:11:56.228   939   980 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@48d0a5
+01-01 09:11:56.228   939   980 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@3314c7a
+01-01 09:11:56.228   939   980 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=46 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@a6490b8} m=CLOSE f=TRANSLUCENT leash=Surface(name=Task=29)/@0x14b5d2a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}]}
+01-01 09:11:56.228   939   980 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher} launchCookie=null},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a732838, appThread = android.app.IApplicationThread$Stub$Proxy@c996011, debugName = QuickstepLaunchHome }}
+01-01 09:11:56.228   939   980 V WindowManagerShell:  Delegate animation for (#46) to null
+01-01 09:11:56.228   939   980 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@49ad221
+01-01 09:11:56.228   939   980 V WindowManagerShell: start default transition animation, info = {id=46 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@a6490b8} m=CLOSE f=TRANSLUCENT leash=Surface(name=Task=29)/@0x14b5d2a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}]}
+01-01 09:11:56.228   939   980 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@43d99f7 animAttr=0x7 type=CLOSE isEntrance=false
+01-01 09:11:56.229   939   980 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@49ad221
+01-01 09:11:56.237   566   593 V WindowManager: Sent Transition (#46) createdAt=01-01 09:11:56.224 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=29 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.VOICE_COMMAND flg=0x10800000 cmp=com.zenfrogstudio.zswitch/.ListenActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.zenfrogstudio.zswitch/com.zenfrogstudio.zswitch.ListenActivity} numActivities=0 lastActiveTime=149880 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1dd095 Task{8b5ba69 #29 type=standard I=com.zenfrogstudio.zswitch/.ListenActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 46 }
+01-01 09:11:56.237   566   593 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+01-01 09:11:56.237   566   593 V WindowManager:     info={id=46 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+01-01 09:11:56.237   566   593 V WindowManager:         {WCT{RemoteToken{1dd095 Task{8b5ba69 #29 type=standard I=com.zenfrogstudio.zswitch/.ListenActivity}}} m=CLOSE f=TRANSLUCENT leash=Surface(name=Task=29)/@0x1820d9e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}
+01-01 09:11:56.237   566   593 V WindowManager:     ]}
+01-01 09:11:56.238   939   980 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#46) android.os.BinderProxy@80503cc@0
+01-01 09:11:56.240  1372  1372 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=7, baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher }
+01-01 09:11:56.241   566   593 V WindowManager: Finish Transition (#46): created at 01-01 09:11:56.224 collect-started=0.023ms request-sent=0.057ms started=1.066ms ready=2.659ms sent=3.458ms finished=16.819ms
+01-01 09:11:56.245   939  1419 D KeyguardService: setOccluded(false)
+01-01 09:11:56.245   939  1419 D KeyguardViewMediator: setOccluded(false)
+01-01 09:11:56.245   939   939 D KeyguardViewMediator: handleSetOccluded(false)
+01-01 09:11:56.246   939   939 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+01-01 09:11:56.247   939   980 V WindowManagerShell: Track 0 became idle
+01-01 09:11:56.247   939   980 V WindowManagerShell: All active transition animations finished
+01-01 09:11:56.248   566  1017 W UserManagerService: Requested status bar icon for non-badged user 0
+01-01 09:11:56.248   566  1017 W UserManagerService: Requested status bar icon for non-badged user 0
+01-01 09:11:56.275   566   689 I ImeTracker: com.android.launcher3:891b4ed6: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 09:11:56.275   566   689 I ImeTracker: com.android.launcher3:891b4ed6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 09:11:56.275   367   419 I netd    : tetherGetStats() -> {[]} <0.36ms>
+01-01 09:11:56.281   566  1017 W UserManagerService: Requested status bar icon for non-badged user 0
+01-01 09:11:56.289  1372  1550 D EGL_emulation: app_time_stats: avg=1098.95ms min=1098.95ms max=1098.95ms count=1
+01-01 09:11:56.299  2353  2353 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@6511ccd
+01-01 09:11:56.299   566  1899 D CoreBackPreview: Window{671208 u0 com.zenfrogstudio.zswitch/com.zenfrogstudio.zswitch.ListenActivity}: Setting back callback null
+01-01 09:11:56.310   436   540 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+01-01 09:11:56.311  1372  1550 D EGL_emulation: app_time_stats: avg=1266.50ms min=1266.50ms max=1266.50ms count=1
+01-01 09:11:56.329   436   540 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+01-01 09:11:56.333   566  1899 W InputManager-JNI: Input channel object '671208 com.zenfrogstudio.zswitch/com.zenfrogstudio.zswitch.ListenActivity (client)' was disposed without first being removed with the input manager!
+01-01 09:11:56.340  1372  1377 I droid.launcher3: NativeAlloc concurrent mark compact GC freed 1038KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 5737KB/11MB, paused 20.498ms,5.688ms total 91.486ms
+01-01 09:11:56.346  1372  1372 I TopTaskTracker: onTaskRemoved: taskId=29
+01-01 09:11:56.346  1372  1372 I TopTaskTracker: onTaskRemoved: taskId=29
+01-01 09:11:56.417   939  1074 D EGL_emulation: app_time_stats: avg=261.01ms min=16.66ms max=880.02ms count=4
+01-01 09:11:56.975   566  1752 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-01 09:11:58.037  3721  3721 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 09:11:58.038  3721  3721 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 09:11:58.049   161   161 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+--------- beginning of kernel
+01-01 09:11:58.182     0     0 I servicemanager: Caller(pid=3721,uid=2000,sid=u:r:shell:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+01-01 09:11:58.050  3721  3722 I Gralloc4: mapper 4.x is not supported
+01-01 09:11:58.723     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3723 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 09:11:59.177   376  3000 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 2631872
+01-01 09:12:00.019   939  1074 D EGL_emulation: app_time_stats: avg=3601.90ms min=3601.90ms max=3601.90ms count=1
+01-01 09:12:00.738     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3726 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 09:12:00.751     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3729 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
