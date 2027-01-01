@@ -1,8 +1,8 @@
 # ZSwitch
 
-Hold your earbud, say a project, and talk to Claude in it. For Android, hands-free.
+Hold your earbud and talk to Claude in your project. For Android, hands-free.
 
-It takes the phone's assistant slot. A long press on the headset opens it, it hears which project you say, opens that project in the Claude app and presses the voice button. Nothing is sent anywhere: it has no internet permission, and speech is turned into words on the phone.
+It takes the phone's assistant slot. A long press on the headset opens your project in the Claude app and presses the voice button. With more than one project it asks which, and hears what you say. Nothing is sent anywhere: it has no internet permission, and speech is turned into words on the phone.
 
 ## Set up
 
@@ -13,6 +13,8 @@ It takes the phone's assistant slot. A long press on the headset opens it, it he
 A name that isn't a real word is matched by its sound. If one still isn't understood, **Say its name** records how you say it.
 
 ## What to say
+
+With a single project, nothing: holding the earbud goes straight there, and ZSwitch doesn't need the microphone. With more:
 
 - A project's name, or any word that only that project has: "Caldera", "go to Caldera", "Montana".
 - A word that several have: it asks which one.

@@ -16,6 +16,9 @@ class Store(context: Context) {
     private val _projects = MutableStateFlow(list("projects") { Project(it.getString("id"), it.getString("name"), it.getJSONArray("spoken").let { all -> List(all.length()) { n -> all.getString(n) } }) })
     val projects: StateFlow<List<Project>> = _projects
 
+    /** Those that can be gone to. A project without its name can't be recognized, neither by ear nor on the screen. */
+    val named get() = _projects.value.filter { it.name.isNotBlank() }
+
     private val _steps = MutableStateFlow(list("steps") { Spot(it.getString("id"), it.getString("label"), it.getString("kind"), it.getDouble("x").toFloat(), it.getDouble("y").toFloat()) })
     /** What to press, one after the other, from a project's page until voice starts. Empty: find the button by its label. */
     val steps: StateFlow<List<Spot>> = _steps

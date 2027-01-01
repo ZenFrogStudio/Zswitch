@@ -70,7 +70,8 @@ class Watch(private val app: App) {
     private fun lineClosed() {
         val wasListening = isClaudeListening
         note(if (wasListening) "The line to the headset closed while Claude was listening" else "The line to the headset closed")
-        if (!wasListening || app.line.isOurs || SystemClock.elapsedRealtime() < ignoreUntil) return
+        // With a single project there is nowhere else to go, and starting over would only cut the talk off.
+        if (!wasListening || app.store.named.size < 2 || app.line.isOurs || SystemClock.elapsedRealtime() < ignoreUntil) return
         pending?.cancel()
         pending = app.scope.launch {
             // At the end of a talk the line closes too, but then Claude stops listening as well. And a headset in its case can't have been pressed.

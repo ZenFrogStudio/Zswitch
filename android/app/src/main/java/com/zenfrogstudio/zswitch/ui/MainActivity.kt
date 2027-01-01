@@ -134,7 +134,7 @@ if (!Jump.open(this, project)) { hands.stopTeaching(); tell("I can't open the Cl
         ) {
             Text("ZSwitch", color = shades.text, style = Type.title)
             Section("Set up") {
-                Need("Microphone", "To hear which project you say. It stays on the phone.", ready.microphone, "Allow") { askMicrophone.launch(RECORD_AUDIO) }
+                if (projects.size != 1) Need("Microphone", "To hear which project you say. It stays on the phone. With a single project it isn't needed.", ready.microphone, "Allow") { askMicrophone.launch(RECORD_AUDIO) }
                 Need("Start voice for you", "Switch on \"ZSwitch: start voice in Claude\". If Android calls it a restricted setting, open App info, press the three dots at the top, and allow restricted settings.", hands != null, "Open settings") { open(Settings.ACTION_ACCESSIBILITY_SETTINGS) }
                 if (hands == null) PillButton("App info") { openAppInfo() }
                 Need("Phone's assistant", "Choose ZSwitch as the digital assistant app.", ready.assistant, "Choose") { open(Settings.ACTION_VOICE_INPUT_SETTINGS) }
@@ -145,11 +145,12 @@ if (!Jump.open(this, project)) { hands.stopTeaching(); tell("I can't open the Cl
             }
             Section("Projects") {
                 if (projects.isEmpty()) Note("Share a project's link to ZSwitch, or paste one or more here. The name has to be the one it has in Claude.")
-                projects.forEach { ProjectRow(it) }
+                projects.forEach { ProjectRow(it, isOnly = projects.size == 1) }
+                if (projects.size == 1) Note("Holding the earbud goes straight to this project. Add another, and ZSwitch asks which one.")
                 AddProject()
             }
             Section("Voice button") { VoiceButton(projects, hands) }
-            Section("Headset check") { HeadsetCheck(hands) }
+            if (projects.size > 1) Section("Headset check") { HeadsetCheck(hands) }
         }
     }
 
@@ -166,7 +167,7 @@ if (!Jump.open(this, project)) { hands.stopTeaching(); tell("I can't open the Cl
 
     @OptIn(ExperimentalLayoutApi::class)
     @Composable
-    private fun ColumnScope.ProjectRow(project: Project) {
+    private fun ColumnScope.ProjectRow(project: Project, isOnly: Boolean) {
         var isAsking by remember { mutableStateOf(false) }
         var name by rememberSaveable(project.id, project.name) { mutableStateOf(project.name) }
         Column(Modifier.fillMaxWidth().background(shades.stripe, CardShape).padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 12.dp)) {
@@ -179,7 +180,7 @@ if (!Jump.open(this, project)) { hands.stopTeaching(); tell("I can't open the Cl
             if (project.spoken.isNotEmpty()) Note("Also heard as: ${project.spoken.joinToString(", ")}")
             FlowRow(Modifier.padding(top = 8.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
                 PillButton("Try", isEnabled = project.name.isNotBlank()) { go(project) }
-                PillButton(if (learning?.id != project.id) "Say its name" else if (isHearing) "Listening" else "One moment", isEnabled = learning == null) { learn(project) }
+                if (!isOnly) PillButton(if (learning?.id != project.id) "Say its name" else if (isHearing) "Listening" else "One moment", isEnabled = learning == null) { learn(project) }
                 if (project.spoken.isNotEmpty()) PillButton("Forget sayings") { app.store.change(project.copy(spoken = emptyList())) }
             }
         }

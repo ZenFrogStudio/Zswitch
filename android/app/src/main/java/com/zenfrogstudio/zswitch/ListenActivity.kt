@@ -69,8 +69,10 @@ class ListenActivity : ComponentActivity() {
     }
 
     private fun start() {
-        val projects = app.store.projects.value.filter { it.name.isNotBlank() }
-        if (projects.isEmpty() || checkSelfPermission(RECORD_AUDIO) != PERMISSION_GRANTED) {
+        val projects = app.store.named
+        // With a single project there is nothing to ask, so nothing to listen for either.
+        val only = projects.singleOrNull()
+        if (projects.isEmpty() || only == null && checkSelfPermission(RECORD_AUDIO) != PERMISSION_GRANTED) {
             startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             finish()
             return
@@ -78,9 +80,9 @@ class ListenActivity : ComponentActivity() {
         job?.cancel()
         isGoing = false
         job = lifecycleScope.launch {
-            try { ask(projects) } catch (stopped: CancellationException) { throw stopped } catch (problem: Exception) {
-                Log.e("ZSwitch", "Couldn't listen", problem)
-                fail("I can't use the microphone right now.")
+            try { if (only != null) go(only) else ask(projects) } catch (stopped: CancellationException) { throw stopped } catch (problem: Exception) {
+                Log.e("ZSwitch", "Couldn't ask", problem)
+                fail(if (only != null) "I couldn't open ${only.name}." else "I can't use the microphone right now.")
             }
         }
     }

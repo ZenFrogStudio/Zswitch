@@ -13,16 +13,6 @@ adb shell pm set-app-links --package com.anthropic.claude 1 all
 adb shell settings put secure enabled_accessibility_services $app/$app.Hands
 adb shell settings put secure accessibility_enabled 1
 adb shell cmd role add-role-holder android.app.role.ASSISTANT $app
-adb logcat -c
-adb shell "am start -W -a android.intent.action.SEND -t text/plain -n $app/.ui.MainActivity --es android.intent.extra.TEXT 'Caldera ${link}1
-SpoKreate ${link}2
-Cinestorm ${link}3
-Computer Maintenance ${link}4
-Studio 2048 ${link}5
-GameNight ${link}6'"
-sleep 8
-mkdir -p ../shots; adb exec-out screencap -p > ../shots/main.png
-
 result() { if [ "$1" = 0 ]; then echo "ok    $2"; else echo "WRONG $2"; bad=1; fi; }
 log() { adb logcat -d -s ZSwitch StandIn AndroidRuntime:E; }
 wait_for() { for n in $(seq "${2:-40}"); do log | grep -q "$1" && return 0; sleep 1; done; return 1; }
@@ -33,6 +23,24 @@ check() { # what is tested, a line that has to come in the log, a line that must
   if grep -q "$2" <<< "$all" && ! grep -qE "FATAL EXCEPTION|${3:-FATAL EXCEPTION}" <<< "$all"; then result 0 "$1"; else result 1 "$1"; echo "$all"; fi
 }
 fresh() { adb shell am force-stop com.anthropic.claude; adb shell input keyevent HOME; sleep 1; adb logcat -c; }
+
+add() { adb shell "am start -W -a android.intent.action.SEND -t text/plain -n $app/.ui.MainActivity --es android.intent.extra.TEXT '$1'" > /dev/null; }
+
+# A single project: no question, and no need for the microphone.
+mkdir -p ../shots
+adb shell pm revoke $app android.permission.RECORD_AUDIO; sleep 1
+add "Caldera ${link}1"; sleep 8; adb exec-out screencap -p > ../shots/single.png
+fresh; adb shell "am start -a $voice" > /dev/null
+check "A single project: straight there, without asking" "Jump to Caldera: DONE" "Heard|Which project|Pressed '(Dictate|Voice mode for|Fix)"
+adb shell pm grant $app android.permission.RECORD_AUDIO
+
+add "Caldera ${link}1
+SpoKreate ${link}2
+Cinestorm ${link}3
+Computer Maintenance ${link}4
+Studio 2048 ${link}5
+GameNight ${link}6"
+sleep 8; adb exec-out screencap -p > ../shots/main.png
 
 adb shell cmd role get-role-holders android.app.role.ASSISTANT | grep -q $app; result $? "It is the phone's assistant"
 adb shell cmd package resolve-activity --brief -a $voice | grep -q $app/; result $? "It answers a headset's long press"
