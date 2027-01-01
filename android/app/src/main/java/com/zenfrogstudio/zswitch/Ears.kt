@@ -25,6 +25,9 @@ data class Heard(val strict: String, val free: String)
 class Ears(private val context: Context) {
     private val lock = Mutex()
     private var model: Model? = null
+    /** Whether the microphone is in use by us. */
+    @Volatile var isListening = false
+        private set
 
     /** Loads the speech model, which takes about a second the first time. */
     suspend fun warm(): Model = lock.withLock {
@@ -66,6 +69,7 @@ class Ears(private val context: Context) {
                 .setBufferSizeInBytes(RATE * 2).build()
             try {
                 line.microphone()?.let { record.preferredDevice = it }
+                isListening = true
                 record.startRecording()
                 check(record.recordingState == AudioRecord.RECORDSTATE_RECORDING) { "Another app holds the microphone" }
                 onListening()
@@ -75,7 +79,7 @@ class Ears(private val context: Context) {
                     record.read(spare, 0, spare.size, AudioRecord.READ_NON_BLOCKING)
                     listen({ record.read(it, 0, it.size) }, strict, free)
                 }
-            } finally { record.release() }
+            } finally { record.release(); isListening = false }
         } finally { strict?.close(); free.close() }
     }
 

@@ -13,7 +13,8 @@ class App : Application() {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     val store by lazy { Store(this) }
     val ears by lazy { Ears(this) }
-    val line by lazy { Line(this) }
+    val line by lazy { Line(this) { watch.ignoreForNow() } }
+    val watch by lazy { Watch(this) }
     val speaker by lazy { Speaker(this, line) }
 }
 

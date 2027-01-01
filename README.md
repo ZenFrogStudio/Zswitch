@@ -19,6 +19,10 @@ A name that isn't a real word is matched by its sound. If one still isn't unders
 - "New chat" or "Claude": a new chat outside any project.
 - "Never mind".
 
+## Switching while you are talking
+
+To Android, talking to Claude through a headset is a call, and during a call it ignores a long press. ZSwitch watches for the other thing a headset can do then: hang up. On many headsets that is a double press. The line to the headset closes while Claude goes on listening, and ZSwitch asks for a project. **Headset check** in the app shows what yours sends.
+
 ## Limits
 
 - **A locked phone has to be unlocked before Claude can open.** Android lets no app past the lock. A longer delay before the lock keeps it open: Settings, Security & privacy, Device unlock, the gear at Screen lock. Extend Unlock, with the headset as a trusted device, does so for up to four hours after unlocking once; it is Google's.

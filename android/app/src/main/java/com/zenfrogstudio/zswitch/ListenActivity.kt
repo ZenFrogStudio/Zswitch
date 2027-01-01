@@ -37,6 +37,7 @@ class ListenActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        app.watch.note("Asked for a project (${intent.action?.substringAfterLast('.') ?: "press during a talk"})")
         setContent {
             val projects by app.store.projects.collectAsStateWithLifecycle()
             ZTheme { ListenPanel(title, detail, isListening, projects.filter { it.name.isNotBlank() }, onPick = ::pick, onClose = ::finish) }

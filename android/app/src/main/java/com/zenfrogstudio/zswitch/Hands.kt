@@ -36,17 +36,21 @@ class Hands : AccessibilityService() {
         // Android keeps this app running from here on, so everything can be ready before it is needed.
         app.scope.launch { runCatching { app.ears.warm() }.onFailure { Log.e("ZSwitch", "The speech model didn't load", it) } }
         app.speaker.warm()
+        app.watch.start(this)
     }
     override fun onAccessibilityEvent(event: AccessibilityEvent?) = Unit
     override fun onInterrupt() = Unit
     override fun onDestroy() {
         endTeaching(null)
+        app.watch.stop()
         if (_current.value === this) _current.value = null
         super.onDestroy()
     }
 
     private class Thing(val spot: Spot, val node: AccessibilityNodeInfo, val bounds: Rect)
     private class Screen(val things: List<Thing>, val texts: List<String>)
+
+    fun isClaudeInFront() = windows.any { it.root?.packageName == CLAUDE }
 
     /** What Claude shows now. Null while something else is in front. */
     private fun look(): Screen? {

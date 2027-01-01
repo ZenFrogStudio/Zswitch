@@ -149,6 +149,7 @@ if (!Jump.open(this, project)) { hands.stopTeaching(); tell("I can't open the Cl
                 AddProject()
             }
             Section("Voice button") { VoiceButton(projects, hands) }
+            Section("Headset check") { HeadsetCheck(hands) }
         }
     }
 
@@ -193,6 +194,16 @@ if (!Jump.open(this, project)) { hands.stopTeaching(); tell("I can't open the Cl
         var text by rememberSaveable { mutableStateOf("") }
         Field(text, "Paste a project link, or a list of names and links") { text = it }
         PillButton("Add", isMain = true, isEnabled = text.isNotBlank()) { if (add(text)) text = "" }
+    }
+
+    @Composable
+    private fun HeadsetCheck(hands: Hands?) {
+        val log by app.watch.log.collectAsStateWithLifecycle()
+        Note("Talk to Claude through your headset, press it the way you want to switch projects, then look here. It shows what reached the phone, never what was said.")
+        if (hands == null) Note("First switch on \"Start voice for you\" above.")
+        else if (log.isEmpty()) Note("Nothing yet.")
+        log.forEach { Text(it, color = shades.text, style = Type.small) }
+        if (log.isNotEmpty()) PillButton("Clear") { app.watch.clear() }
     }
 
     @Composable

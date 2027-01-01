@@ -14,14 +14,18 @@ import kotlinx.coroutines.withTimeoutOrNull
  * and Android only turns a headset's microphone on for something that behaves like a call.
  * There is one for the whole app: Android keeps what is set here for the app, not for whoever set it.
  */
-class Line(context: Context) {
+class Line(context: Context, private val onClose: () -> Unit) {
     private val audio = context.getSystemService(AudioManager::class.java)
     private var hasAsked = false
+    /** Whether it is we who have the line, from asking for it until letting go. */
+    val isOurs get() = hasAsked
     // Claude stops talking while we listen, and may go on when we are done.
     private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE).setAudioAttributes(ASSISTANT).build()
 
     /** Whether sound goes through a headset as in a call. Without one it is played like anything else, not through the phone's quiet earpiece. */
     val isCall get() = hasAsked && audio.communicationDevice?.type in HEADSETS
+
+    fun hasHeadset() = audio.availableCommunicationDevices.any { it.type in HEADSETS }
 
     suspend fun open() {
         if (!hasAsked) audio.requestAudioFocus(focus)
@@ -39,6 +43,7 @@ class Line(context: Context) {
     /** Has to be closed before Claude starts voice, which opens a line of its own. */
     fun close() {
         if (!hasAsked) return
+        onClose()
         hasAsked = false
         audio.clearCommunicationDevice()
         audio.mode = AudioManager.MODE_NORMAL
