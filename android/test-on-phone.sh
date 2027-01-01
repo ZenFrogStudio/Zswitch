@@ -8,7 +8,7 @@ voice=android.intent.action.VOICE_COMMAND
 bad=0
 link=https://claude.ai/project/00000000-0000-4000-8000-00000000000
 adb install -r standin/build/outputs/apk/debug/standin-debug.apk
-adb install -r -g app/build/outputs/apk/trial/app-trial.apk
+adb install -r app/build/outputs/apk/trial/app-trial.apk
 adb shell pm set-app-links --package com.anthropic.claude 1 all
 adb shell settings put secure enabled_accessibility_services $app/$app.Hands
 adb shell settings put secure accessibility_enabled 1
@@ -26,9 +26,8 @@ fresh() { adb shell am force-stop com.anthropic.claude; adb shell input keyevent
 
 add() { adb shell "am start -W -a android.intent.action.SEND -t text/plain -n $app/.ui.MainActivity --es android.intent.extra.TEXT '$1'" > /dev/null; }
 
-# A single project: no question, and no need for the microphone.
+# A single project: no question, and no need for the microphone, which isn't allowed yet.
 mkdir -p ../shots
-adb shell pm revoke $app android.permission.RECORD_AUDIO; sleep 1
 add "Caldera ${link}1"; sleep 8; adb exec-out screencap -p > ../shots/single.png
 fresh; adb shell "am start -a $voice" > /dev/null
 check "A single project: straight there, without asking" "Jump to Caldera: DONE" "Heard|Which project|Pressed '(Dictate|Voice mode for|Fix)"
