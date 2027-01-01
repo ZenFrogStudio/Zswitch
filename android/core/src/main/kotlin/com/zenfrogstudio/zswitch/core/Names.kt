@@ -2,10 +2,8 @@ package com.zenfrogstudio.zswitch.core
 
 import java.text.Normalizer
 
-/** A project in Claude. [name] is the name it has there; [spoken] holds other ways its owner says it. */
-data class Project(val id: String, val name: String, val spoken: List<String> = emptyList()) {
-    val link get() = "https://claude.ai/project/$id"
-}
+/** A project in Claude. [name] is the name it has there; [spoken] holds other ways its owner says it. There is more than one kind of project, each with links of its own, so [link] is kept as it was given. */
+data class Project(val id: String, val name: String, val spoken: List<String> = emptyList(), val link: String = "https://claude.ai/project/$id")
 
 /** Turns written names into words as they are said. */
 object Names {

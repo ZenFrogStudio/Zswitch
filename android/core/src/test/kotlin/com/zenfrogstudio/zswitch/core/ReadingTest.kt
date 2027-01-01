@@ -15,6 +15,11 @@ class ReadingTest {
         assertEquals(listOf(Project(a, "Caldera"), Project(b, "GameNight")), Links.read("- Caldera: https://claude.ai/project/$a\n- [GameNight](https://claude.ai/project/$b)\n"))
         assertEquals(listOf(Project(a, "I, Commander")), Links.read("I, Commander\nclaude.ai/project/$a"))
         assertEquals(emptyList<Project>(), Links.read("https://claude.ai/chat/$a and https://example.com/project/$a"))
+        for (path in listOf("code/projects/proj_01AbCdEfGhIjKlMn", "code/project/$a", "projects/$a")) {
+            val one = Links.read("Master https://claude.ai/$path?tab=overview").single()
+            assertEquals("Master", one.name); assertEquals("https://claude.ai/$path", one.link)
+        }
+        assertEquals("the list of projects is none", emptyList<Project>(), Links.read("https://claude.ai/code/projects/browse"))
     }
 
     private val send = Spot("", "Send message", "Button", .93f, .9f); private val dictate = Spot("", "Dictate with voice input", "Button", .8f, .9f)

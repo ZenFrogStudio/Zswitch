@@ -2,7 +2,8 @@ package com.zenfrogstudio.zswitch.core
 
 /** Reads project links out of whatever was pasted or shared: one link, or a list with names. */
 object Links {
-    private val link = Regex("""(?:https?://)?(?:www\.)?claude\.ai/project/([0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})[^\s)\]>]*""")
+    // claude.ai/project/<id> for the first kind of project, claude.ai/code/... for the later one.
+    private val link = Regex("""(?:https?://)?(?:www\.)?claude\.ai/((?:[a-z]+/)?projects?/([A-Za-z0-9_-]{12,}))[^\s)\]>]*""")
     private val edges = Regex("""^[\s\-–—:|•*#\[\]()<>,"“”]+|[\s\-–—:|•*#\[\]()<>,"“”]+$""")
     private val pageTitle = Regex("""\s*[-–—|\\]\s*Claude\s*$""")
 
@@ -18,7 +19,7 @@ object Links {
                 val before = clean(line.substring(from, hit.range.first))
                 from = hit.range.last + 1
                 val name = before.ifEmpty { if (hits.size == 1) clean(line.substring(from)) else "" }.ifEmpty { above }
-                found += Project(hit.groupValues[1].lowercase(), name)
+                found += Project(hit.groupValues[2], name, link = "https://claude.ai/${hit.groupValues[1]}")
                 above = ""
             }
         }
