@@ -20,7 +20,9 @@ class Matcher(private val projects: List<Project>) {
     /** All that the strict listener should expect. The more it knows of what can be said, the less it mishears. */
     val phrases: List<String> = buildSet {
         forms.values.flatten().forEach { add(it.joinToString(" ")) }
-        spread.keys.filter { it.length > 3 && it !in small }.forEach { add(it) }
+        spread.keys.filter { it.length > 3 && it !in small && it !in Names.numberWords }.forEach { add(it) }
+        // A number may stand for the project, but only whole.
+        forms.values.flatten().forEach { form -> form.filter { it in Names.numberWords }.takeIf { it.size > 1 }?.let { add(it.joinToString(" ")) } }
         openers.forEach { add(it.joinToString(" ")) }
         (cancels + newChats).forEach { add(it.joinToString(" ")) }
     }.toList()
@@ -44,11 +46,14 @@ class Matcher(private val projects: List<Project>) {
         if (core in newChats) return Meant.NewChat
 
         val telling = core.toSet().filter { it !in small }
-        val scores = forms.mapValues { (_, ways) -> ways.maxOfOrNull { way -> telling.filter { it in way }.sumOf { 1.0 / spread.getValue(it) } } ?: 0.0 }.filterValues { it > 0 }
+        val scores = forms.mapValues { (_, ways) -> ways.maxOfOrNull { way -> telling.filter { it in way }.sumOf { weight(it) } } ?: 0.0 }.filterValues { it >= 0.5 }
         val best = scores.values.maxOrNull() ?: return Meant.Unclear
         val top = scores.filterValues { it > best - 0.01 }.keys.toList()
         return oneOf(top)
     }
+
+    /** A word that one project has names it. One word of a number hardly does: they are short, and noise is easily heard as "eight". */
+    private fun weight(word: String) = (if (word in Names.numberWords) 0.3 else 1.0) / spread.getValue(word)
 
     private fun bySound(words: List<String>): Meant {
         val said = Names.sound(withoutOpener(words))

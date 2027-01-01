@@ -36,6 +36,13 @@ class MatcherTest {
     @Test fun `made-up names by their sound`() {
         one(spo, "[unk]", "spoke create"); one(spo, "", "spoke rate"); one(spo, "[unk]", "go to spoke create"); one(cine, "[unk]", "sin a storm"); one(cine, "", "sinister m")
     }
+    @Test fun `noise heard as a number names nothing`() {
+        // Heard by the real speech model: "create" comes out as "eight".
+        val few = Matcher(listOf(spo, op, caldera))
+        assertEquals(Meant.One(spo), few.find("go to spo [unk] eight", "go to smoke create"))
+        assertEquals(Meant.Unclear, few.find("[unk] eight", "")); assertEquals(Meant.One(op), few.find("twenty forty eight", ""))
+        assertTrue("eight" !in few.phrases && "twenty forty eight" in few.phrases)
+    }
     @Test fun `a taught way to say it`() = assertEquals(Meant.One(p("Z3N", "zen")), Matcher(listOf(p("Z3N", "zen"), caldera)).find("open zen"))
     @Test fun `the strict listener wins, the free one fills in`() { one(caldera, "caldera", "called era"); one(caldera, "[unk]", "caldera") }
     @Test fun `other things to say`() {

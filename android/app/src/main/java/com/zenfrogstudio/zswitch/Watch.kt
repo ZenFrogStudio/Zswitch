@@ -29,6 +29,7 @@ class Watch(private val app: App) {
     private var hands: Hands? = null
     private var isMicrophoneInUse = false
     private var isClaudeListening = false
+    private var isOurs = false
     private var pending: Job? = null
     private var ignoreUntil = 0L
 
@@ -50,9 +51,10 @@ class Watch(private val app: App) {
             val now = configs.isNotEmpty()
             if (now == isMicrophoneInUse) return
             isMicrophoneInUse = now
+            if (now) isOurs = app.ears.isListening
             // Android doesn't say which app it is. Claude is the one if it is in front at the start; later the screen may go dark.
-            isClaudeListening = now && !app.ears.isListening && hands?.isClaudeInFront() == true
-            if (!app.ears.isListening) note(if (!now) "Nothing uses the microphone any more" else if (isClaudeListening) "Claude started listening" else "Another app started listening")
+            isClaudeListening = now && !isOurs && hands?.isClaudeInFront() == true
+            if (!isOurs) note(if (!now) "Nothing uses the microphone any more" else if (isClaudeListening) "Claude started listening" else "Another app started listening")
         }
     }
     private val lines = object : BroadcastReceiver() {

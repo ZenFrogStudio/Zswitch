@@ -29,6 +29,9 @@ object Names {
     private val ones = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ")
     private val tens = "- - twenty thirty forty fifty sixty seventy eighty ninety".split(" ")
 
+    /** Every word a number is said with. */
+    val numberWords: Set<String> = (ones + tens + listOf("hundred", "thousand", "oh")).toSet() - "-"
+
     /** 2048 is "twenty forty eight" to one and "two thousand forty eight" to another. */
     fun numbers(digits: String): List<List<String>> {
         val each = digits.map { ones[it.digitToInt()] }
